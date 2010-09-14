@@ -11,7 +11,7 @@ HDBC is a from-scratch effort. It is not a reimplementation of HSQL, though its 
 
 HDBC has [[many features|FeatureList]].
 
-HDBCis written by "John Goerzen":http://www.complete.org/jgoerzen.  It is licensed under the LGPL.   If you like it, you can send a few dollars my way via "my tip jar":http://www.complete.org/TipJar, though that is certainly optional and doesn't buy you anything.
+HDBC is written by "John Goerzen":http://www.complete.org/jgoerzen.  It is licensed under the LGPL.   If you like it, you can send a few dollars my way via "my tip jar":http://www.complete.org/TipJar, though that is certainly optional and doesn't buy you anything.
 
 
 h2. Starting Points
