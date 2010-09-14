@@ -1,0 +1,110 @@
+h1. HDBC FAQs
+
+
+{{>toc}}
+
+
+h2. Building SQLite driver on Windows (with GHC)
+
+
+
+h3. Short version.
+
+
+Put "sqlite3.h" from sqlite-source-3*.zip into @`ghc --print-libdir`/include@. 
+
+Put "sqlite3.dll" from sqlitedll-3*.zip into @ghc --print-libdir@ *and* into @%windir%\system32@. 
+
+Proceed with building HDBC and HDBC-Sqlite.
+
+
+h3. Long version.
+
+
+First, we need the "sqlite3.h" file. We should obtain it from the SQLite sources prepared specifically for the MS-Windows platform. Go to http://sqlite.org/download.html and check for "sqlite-source-${current version}.zip" - it has an explanation beside it "_This file is provided as a service to MS-Windows users who lack the build support infrastructure of Unix_".
+From command line we can download it like this:
+<pre>
+"c:\Program Files\Internet Explorer\iexplore.exe" http://sqlite.org/sqlite-source-3_3_13.zip
+</pre>
+Now we have to find out, where to put the "sqlite.h". Issue:
+<pre>
+ghc --print-libdir
+</pre>
+and we get the location where the GHC is installed. On my system this location is "c:/Programs/ghc". Your mileage may vary. Let's denote this location as $GHC_HOME. Now, we should put "sqlite3.h" under "$GHC_HOME/include/". To extract it from the zip file we can use the build-in support for zip files in MS-Windows:
+<pre>
+explorer sqlite-source-3_3_13.zip
+</pre>
+Now _copy_ "sqlite3.h", enter "$GHC_HOME/include" in the Address field, available at the top of the Exloprer window (or otherwise navigate to "$GHC_HOME/include") and _paste_.
+
+Next we need to do the same with the SQLite dynamic link library. While at http://sqlite.org/download.html, search for the "_Precompiled Binaries For Windows_" section, and there for the sqlitedll-${current version}.zip, annotated as "_This is a DLL of the SQLite library without the TCL bindings_". Fetch it. From command line it is possible with:
+<pre>
+"c:\Program Files\Internet Explorer\iexplore.exe" http://sqlite.org/sqlitedll-3_3_13.zip
+</pre>
+And unpack (copy+paste) the "sqlite3.dll" file, contained within, into *two* locations: into "$GHC_HOME" and into "%windir%\system32". We need "sqlite3.dll" in the "$GHC_HOME" for gcc to find it, and we need "sqlite3.dll" in "%windir%\system32" in order for Windows linker to find it during the execution of your programs.
+
+Now we are set for the usual installation of HDBC. 
+
+Proceed to http://software.complete.org/hdbc/downloads and fetch the latest source release.
+Plenty of archivers will unpack the ".tar.gz" file. For example, both "7-Zip":http://www.7-zip.org/ and "WinRAR":http://www.rarlab.com/ will unpack it. Alternative file managers, like the "Total Commander":http://www.totalcmd.net/, can be used to unpack it. Or you can setup the "Tar archiver itself":http://gnuwin32.sourceforge.net/packages/tar.htm from "GnuWin32":http://gnuwin32.sourceforge.net/.
+Having unpacked the "hdbc" directory from that archive, go into it, and ivoke:
+<pre>
+runghc Setup.lhs configure
+runghc Setup.lhs build
+runghc Setup.lhs install
+</pre>
+
+Now we need to install the HDBC-SQLite driver similarly.
+Fetch the latest source release of HDBC-SQLite from http://software.complete.org/hdbc-sqlite3/downloads.
+Unpack and go into the "hdbc-sqlite3" from the archive.
+Invoke:
+<pre>
+runghc Setup.lhs configure
+runghc Setup.lhs build
+runghc Setup.lhs install
+</pre>
+
+Test that it works. Go into the "hdbc-sqlite3/testsrc" folder, and:
+<pre>
+ghc --make runtests.hs
+runtests.exe
+</pre>
+
+You should see:
+<pre>
++-------------------------------------------------------------------------
+| Testing HDBC database module: sqlite3, bound to client: 3.3.13
+| Proxied driver: sqlite3, bound to version: 3.3.13
+| Connected to server version: 3.3.13
++-------------------------------------------------------------------------
+
+Cases: 38  Tried: 38  Errors: 0  Failures: 0
+</pre>
+
+----
+
+The earlier (and less verbose) version of this instruction is available at "haskell-cafe":http://article.gmane.org/gmane.comp.lang.haskell.cafe/20188
+
+
+h2. How do I upgrade from version 1.0?
+
+
+See [[MigrationFrom10]]
+
+
+h2. Building HDBC-PostgreSQL on Windows
+
+*This information is out of date*
+
+To build on Windows, you must specify where the postgresql include and library files are. Follow these two steps:
+
+ 1. Ensure the files are NOT installed in a directory with spaces in the name (e.g. "C:\Program Files"). For example, install them in c:\pgsql.
+ 1. Assuming postgresql is installed in C:\pgsql, add the following information to the .cabal file:
+<pre>
+include-dirs: C:\pgsql\include, C:\pgsql\include\server, .
+extra-lib-dirs: C:\pgsql\bin
+</pre> 
+  Notice the "." at the end of include-dirs to ensure the current directory is also searched. Also notice "bin" directory is specified in "extra-lib-dirs." This is important in the next step.
+ 1. HDBC-postgresl depends on "libpa.dll" in the bin directory above. The .cabal file refers to the "pq", but that doesn't work on Windows. Change it to libpq like so:
+<pre>
+Extra-Libraries: libpq
+</pre>
