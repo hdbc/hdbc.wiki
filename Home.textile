@@ -11,7 +11,7 @@ HDBC is a from-scratch effort. It is not a reimplementation of HSQL, though its 
 
 HDBC has [[many features|FeatureList]].
 
-HDBCis written by "John Goerzen":http://www.complete.org/jgoerzen.  It is licensed under the LGPL.
+HDBCis written by "John Goerzen":http://www.complete.org/jgoerzen.  It is licensed under the LGPL.   If you like it, you can send a few dollars my way via "my tip jar":http://www.complete.org/TipJar, though that is certainly optional and doesn't buy you anything.
 
 
 h2. Starting Points
@@ -24,20 +24,12 @@ h2. Starting Points
 * [[Migrating from HDBC 1.0 to HDBC 1.1|MigrationFrom10]]
 * [[What's New in HDBC 2.0|NewIn20]] - includes info on migrating from 1.1.6
 
-Using This Site:
-
-* [[Editing Wiki Pages|site:WikiEditing]]
-* [[Reporting Bugs|site:ReportingBugs]]
-* [[Account questions|site:AccountQuestions]], such as recovering a lost password, logging in, etc.
-* "Other Software.Complete.Org Projects":/software/projects
-* [[More Information on Software.Complete.Org|site:]]
-
 
 h2. Downloads: Source and Binaries
 
 
 * *Source downloads are available* from the "HDBC Hackage page":http://hackage.haskell.org/package/HDBC
-* The latest development trees are available via Git; see below.
+* The latest development trees are available via the "Github project page":http://github.com/jgoerzen/hdbc
 * You can find Debian packages from the "HDBC Debian Page":http://packages.debian.org/src:hdbc
 * RPMs and packages for many other Linux and BSD distributions are also included with your distribution.
 
@@ -47,20 +39,8 @@ h2. Contributing to HDBC
 
 You can always download the source from the Downloads page and attach diffs.  But it's far better, both for you and for me, if you use Git.
 
-Please see our [[5-Minute Git Guide|site:GitGuide]].  You can check out the HDBC repository with:
-
-<pre>git clone git://git.complete.org/hdbc</pre>
-
-You can also help by [[adding information to this wiki|site:WikiEditing]].
-
 
 h2. Mailing List
 
 
 I encourage the use of the "haskell-cafe":http://haskell.org/mailman/listinfo/haskell-cafe mailing list for questions and discussions about HDBC.  Gmane has made available excellent "archives":http://news.gmane.org/gmane.comp.lang.haskell.cafe of this list as well.
-
-
-h2. Forums / Web Boards
-
-
-They're available and hosted right here.  Just click the Forums tab above.
