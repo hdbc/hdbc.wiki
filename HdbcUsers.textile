@@ -1,0 +1,17 @@
+h1. Programs that use HDBC
+
+
+
+h2. End-user programs
+
+
+* [[hpodder|hpodder:]], a podcast downloader (DB.hs)
+* "gopherbot":http://darcs.complete.org/gopherbot, a caching spider bot for Gopherspace
+
+
+h2. Libraries
+
+
+* The "darcs development tree":http://darcs.haskell.org/haskelldb/ for "HaskellDB":http://haskelldb.sourceforge.net/ contains support for all HDBC databases as backends
+* "WASH (Web Authoring System for Haskell)":http://www.informatik.uni-freiburg.de/~thiemann/haskell/WASH/ includes a transactional interface that uses HDBC.
+* HDBC acts as a backend driver to [[AnyDBM|anydbm:]], so any program that uses AnyDBM could potentially use HDBC.
