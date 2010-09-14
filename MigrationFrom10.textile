@@ -1,0 +1,49 @@
+h1. Migration from HDBC 1.0.x
+
+
+You can do this two ways.  The "easy" way will have you use wrappers, so you have minimal changes to your type signatures.  However, it will not be as easy to use private database features this way.  The other way will upgrade you to the full HDBC 1.1.x API.
+
+
+h2. Easy Wrapper-Based Method
+
+
+There are a few code changes you need to make:
+
+1. Modify all static type signatures that reference <pre>Connection</pre> to reference <pre>ConnWrapper</pre>
+
+2. After connecting to the database, wrap the connection.
+
+That is, change:
+
+<pre>
+do ...
+   dbh <- connect...
+</pre>
+
+to:
+
+<pre>
+do ...
+   tempdbh <- connect...
+   let dbh = ConnWrapper tempdbh
+</pre>
+
+
+h2. Full Typeclass-Based Method
+
+
+The basic idea is: find all static type signatures that reference <pre>Connection</pre>.  Instead, have them reference <pre>IConnection => conn ... conn</pre>
+
+Example:
+
+<pre>
+myfunc :: Connection -> IO ()
+</pre>
+
+changes to:
+
+<pre>
+myfunc :: IConnection conn => conn -> IO ()
+</pre>
+
+Some other changes may be necessary as well, depending upon how you use the database connection.
