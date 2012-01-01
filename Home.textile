@@ -1,5 +1,4 @@
-h1. Welcome to HDBC, Haskell Database Connectivity
-
+h1. HDBC
 
 Welcome to HDBC, Haskell Database Connectivity.
 
