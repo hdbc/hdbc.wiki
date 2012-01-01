@@ -35,9 +35,11 @@ h2. Downloads: Source and Binaries
 
 h2. Contributing to HDBC
 
+Contributions to HDBC are always welcome. If you'd like to send a patch, then please fork the git repository, and submit a pull request via github.
 
-You can always download the source from the Downloads page and attach diffs.  But it's far better, both for you and for me, if you use Git.
+In addition, here are some notes for developers:
 
+* [[Memory management|Memory]]
 
 h2. Mailing List
 
