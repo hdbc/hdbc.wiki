@@ -39,7 +39,7 @@ Contributions to HDBC are always welcome. If you'd like to send a patch, then pl
 
 In addition, here are some notes for developers:
 
-* [[Memory management|Memory]]
+* [[Memory Management]]
 
 h2. Mailing List
 
