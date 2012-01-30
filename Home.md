@@ -23,7 +23,7 @@ Starting Points
 * [[Frequently Asked Questions|FrequentlyAskedQuestions]] (FAQs) about HDBC
 * [[Migrating from HDBC 1.0 to HDBC 1.1|MigrationFrom10]]
 * [[What's New in HDBC 2.0|NewIn20]] - includes info on migrating from 1.1.6
-
+* [[Real World Haskell - Chapter 21. Using Databases|http://book.realworldhaskell.org/read/using-databases.html]] - good introduction to HDBC
 
 Downloads: Source and Binaries
 ------------------------------
