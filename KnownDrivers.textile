@@ -3,7 +3,7 @@ h1. HDBC Drivers
 
 These HDBC backend drivers exist:
 
-* [[PostgreSQL|hdbc-postgresql:]]
+* [[PostgreSQL|hdbc-postgresql]]
 * [[SQLite v3|https://github.com/hdbc/hdbc-sqlite3/wiki]]
 * [[ODBC|hdbc-odbc:]], for Windows and Unix/Linux/Mac
 * MySQL users have two choices:
