@@ -9,5 +9,6 @@ These HDBC backend drivers exist:
 * MySQL users have two choices:
 ** The ODBC driver, which is stable and works on any MySQL-supported platform, including Linux.
 ** An experimental native MySQL driver by Chris Waterson.  Download it "from Hackage":http://hackage.haskell.org/cgi-bin/hackage-scripts/package/HDBC-mysql or visit "its homepage":http://www.maubi.net/~waterson/hacks/hdbc-mysql.html for more information.
-* Oracle users also have similar choices: HDBC-ODBC and "hdbc-oracle":http://thiagoarrais.com/repos/hdbc-oracle/ by Thiago Arrais
-
+* Oracle users also have two choices:
+** "HDBC-ODBC":https://github.com/hdbc/hdbc-odbc - An odbc driver
+** "hdbc-oracle":https://github.com/thiagoarrais/hdbc-oracle - An experimental hdbc driver
