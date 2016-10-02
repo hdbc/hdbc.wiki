@@ -3,9 +3,9 @@ h1. HDBC Drivers
 
 These HDBC backend drivers exist:
 
-* [PostgreSQL](https://github.com/hdbc/hdbc-postgresql)
-* [SQLite v3](https://github.com/hdbc/hdbc-sqlite3)
-* [ODBC](https://github.com/hdbc/hdbc-odbc), for Windows and Unix/Linux/Mac
+* "PostgreSQL":https://github.com/hdbc/hdbc-postgresql
+* "SQLite v3":https://github.com/hdbc/hdbc-sqlite3
+* "ODBC":https://github.com/hdbc/hdbc-odbc, for Windows and Unix/Linux/Mac
 * MySQL users have two choices:
 ** The ODBC driver, which is stable and works on any MySQL-supported platform, including Linux.
 ** An experimental native MySQL driver by Chris Waterson.  Download it "from Hackage":http://hackage.haskell.org/cgi-bin/hackage-scripts/package/HDBC-mysql or visit "its homepage":http://www.maubi.net/~waterson/hacks/hdbc-mysql.html for more information.
